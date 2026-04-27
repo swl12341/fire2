@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Fireworks Show</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <video id="video" playsinline muted></video>
+
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <header class="hud top-hud">
+      <div class="brand">
+        <div class="brand-kicker">AI GESTURE PERFORMANCE</div>
+        <h1>NEON FIREWORKS</h1>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="neo-btn">启动表演</button>
+        <button id="muteBtn" class="neo-btn secondary">静音：关</button>
+        <button id="pauseBtn" class="neo-btn secondary">暂停</button>
+      </div>
+    </header>
+
+    <aside class="hud side-panel left-panel">
+      <div class="panel-card">
+        <div class="panel-title">系统状态</div>
+        <div class="status-row"><span>摄像头</span><span id="cameraStatus">未启动</span></div>
+        <div class="status-row"><span>手势识别</span><span id="detectStatus">待机</span></div>
+        <div class="status-row"><span>当前手势</span><span id="gestureLabel">无</span></div>
+        <div class="status-row"><span>模式</span><span id="modeLabel">自由模式</span></div>
+      </div>
+
+      <div class="panel-card gesture-help">
+        <div class="panel-title">手势映射</div>
+        <ul>
+          <li>✊ 握紧拳头 → 开始蓄力</li>
+          <li>🖐 拳头张开 → 按蓄力释放大型形状烟花</li>
+          <li>☝ 食指指向 → 定点发射</li>
+          <li>👌 OK → 随机高级形状烟花</li>
+          <li>🙌 双手张开 → 全屏终极烟花秀</li>
+        </ul>
+      </div>
+    </aside>
+
+    <aside class="hud side-panel right-panel">
+      <div class="panel-card score-card">
+        <div class="score-label">SCORE</div>
+        <div id="scoreValue" class="score-value">0</div>
+      </div>
+      <div class="panel-card combo-card">
+        <div class="score-label">COMBO</div>
+        <div id="comboValue" class="combo-value">0</div>
+      </div>
+      <div class="panel-card power-card">
+        <div class="score-label">ENERGY</div>
+        <div class="energy-bar">
+          <div id="energyFill" class="energy-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="introOverlay" class="overlay active">
+      <div class="overlay-card">
+        <div class="overlay-kicker">IMMERSIVE WEB EXPERIENCE</div>
+        <h2>手势烟花秀</h2>
+        <p>
+          打开摄像头，用手势操控未来感烟花舞台。
+          请在光线良好的环境中体验，摄像头对准上半身与双手。
+        </p>
+        <div class="overlay-tips">
+          <span>实时手势识别</span>
+          <span>赛博夜空演出</span>
+          <span>高级形状烟花特效</span>
+        </div>
+        <button id="enterBtn" class="neo-btn large">进入演出</button>
+      </div>
+    </div>
+
+    <div id="flashOverlay"></div>
+    <div id="gestureToast" class="gesture-toast">READY</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
